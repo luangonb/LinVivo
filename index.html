@@ -20,6 +20,7 @@
 
     /* ── NAV ── */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 3rem; background: rgba(245,240,232,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linen); }
+    @media (max-width: 1200px) { nav { padding: 1.2rem 2rem; } }
     .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 400; letter-spacing: 0.12em; color: var(--earth-deep); cursor: pointer; }
     .nav-logo span { color: var(--gold); }
     .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
@@ -126,7 +127,7 @@
     .pilier-card h3 { font-size: 1.4rem; color: var(--white); }
     .pilier-card p { font-size: 0.88rem; line-height: 1.8; color: rgba(255,255,255,0.6); flex: 1; }
     .pilier-link { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); }
-    .pilier-link::after { content: ' →'; }
+    .pilier-link { display:flex; align-items:center; gap:0.4rem; } .pilier-link::after { content:''; display:inline-block; width:1rem; height:1rem; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4B896' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3Cpolyline points='12 5 19 12 12 19'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:contain; }
 
     /* ── IMPACT ── */
     #impact { background: var(--beige-dark); border-top: 1px solid var(--linen); border-bottom: 1px solid var(--linen); }
@@ -163,7 +164,7 @@
     .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(92,74,56,0.12); }
     .product-img { aspect-ratio: 4/3; background: linear-gradient(135deg, var(--beige-dark), var(--linen)); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
     .img-placeholder { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
-    .img-placeholder .img-box { width: 3.5rem; height: 3.5rem; border: 1.5px dashed var(--linen-mid); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--linen-mid); }
+    .img-placeholder .img-box { width: 3.5rem; height: 3.5rem; border: 1.5px dashed var(--linen-mid); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--linen-mid); }
     .img-placeholder span { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--linen-mid); }
     .product-img-badge { position: absolute; top: 1rem; left: 1rem; background: var(--earth-deep); color: var(--white); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.7rem; z-index: 2; }
     .product-info { padding: 1.4rem; }
@@ -296,7 +297,7 @@
     @media(max-width:480px){.cart-panel{width:100vw;right:-100vw;}}
 
     /* ── RESPONSIVE TABLET ── */
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .nav-links { display: none; }
       .hamburger { display: flex; }
       #hero { padding: 7rem 1.5rem 4rem; }
@@ -370,7 +371,7 @@
       <li><a onclick="showPage('entreprises')" class="nav-cta">Demander un devis</a></li>
       <li>
         <button onclick="openCart()" style="position:relative;background:none;border:none;cursor:pointer;padding:0.4rem 0.6rem;display:flex;align-items:center;gap:0.3rem;">
-          <span style="font-size:1.3rem;">🛒</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
           <span id="cartBadge" style="display:none;position:absolute;top:-2px;right:-2px;background:var(--gold);color:var(--white);font-size:0.58rem;font-weight:500;width:1.1rem;height:1.1rem;border-radius:50%;align-items:center;justify-content:center;font-family:'Jost',sans-serif;">0</span>
         </button>
       </li>
@@ -385,7 +386,7 @@
   <div id="cartPanel" style="position:fixed;top:0;right:-440px;width:420px;max-width:100vw;height:100vh;background:var(--white);z-index:300;box-shadow:-4px 0 30px rgba(44,36,22,0.18);transition:right 0.35s ease;display:flex;flex-direction:column;overflow:hidden;">
     <div style="display:flex;justify-content:space-between;align-items:center;padding:1.5rem 2rem;border-bottom:1px solid var(--linen);">
       <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--earth-deep);">Mon Panier</h3>
-      <button onclick="openCart()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-soft);line-height:1;">✕</button>
+      <button onclick="openCart()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-soft);line-height:1;" aria-label="Fermer" style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-soft);line-height:1;font-family:sans-serif;">&#215;</button>
     </div>
     <div id="cartItems" style="flex:1;overflow-y:auto;padding:1rem 2rem;"></div>
     <div style="padding:1.5rem 2rem;border-top:1px solid var(--linen);background:var(--beige);">
@@ -394,7 +395,7 @@
         <span id="cartTotal" style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--earth-deep);">CHF 0.00</span>
       </div>
       <p style="font-size:0.78rem;color:var(--text-soft);line-height:1.7;margin-bottom:1.2rem;font-style:italic;">Le paiement en ligne arrive bientôt. Pour commander maintenant, cliquez ci-dessous — votre liste sera envoyée directement à notre équipe.</p>
-      <button onclick="sendOrderEmail()" style="width:100%;padding:1rem;background:var(--earth-deep);color:var(--white);border:none;font-family:'Jost',sans-serif;font-size:0.76rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:background 0.3s;" onmouseover="this.style.background='var(--gold)'" onmouseout="this.style.background='var(--earth-deep)'">Commander par email →</button>
+      <button onclick="sendOrderEmail()" style="width:100%;padding:1rem;background:var(--earth-deep);color:var(--white);border:none;font-family:'Jost',sans-serif;font-size:0.76rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:background 0.3s;" onmouseover="this.style.background='var(--gold)'" onmouseout="this.style.background='var(--earth-deep)'">Commander par email &nbsp;<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
     </div>
   </div>
 
@@ -404,6 +405,10 @@
     <a onclick="showPage('boutique');toggleMenu()">Boutique</a>
     <a onclick="showPage('entreprises');toggleMenu()">Entreprises</a>
     <a onclick="showPage('ecoles');toggleMenu()">Créateurs</a>
+    <button onclick="openCart();toggleMenu()" style="display:flex;align-items:center;gap:0.8rem;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--earth-deep);background:none;border:none;cursor:pointer;transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--earth-deep)'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Mon Panier
+    </button>
     <a class="mob-cta" onclick="showPage('entreprises');toggleMenu()">Demander un devis</a>
   </div>
 
@@ -422,7 +427,7 @@
 </div><p class="hero-eyebrow">Genève · Économie Circulaire · Luxe Accessible</p>
         <h1 class="hero-h1">Une nouvelle histoire<br>pour le linge <em>d'exception.</em></h1>
         <p class="hero-sub">Du palace à votre intérieur, sans compromis.</p>
-        <p class="hero-desc">LinVivo récupère le linge propre des grands hôtels genevois pour lui offrir une seconde vie. Draps, serviettes et linge de table de qualité hôtelière 4★ & 5★ — retouchés par PRO Genève, accessibles pour vous.</p>
+        <p class="hero-desc">LinVivo récupère le linge propre des grands hôtels genevois pour lui offrir une seconde vie. Draps, serviettes et linge de table de qualité hôtelière 4&#9733; & 5&#9733; — retouchés par PRO Genève, accessibles pour vous.</p>
         <div class="hero-btns">
           <button class="btn-primary" onclick="showPage('boutique')">Découvrir la boutique</button>
           <button class="btn-outline" onclick="showPage('entreprises')">Vous êtes une entreprise ?</button>
@@ -440,14 +445,14 @@
         <div class="step">
           <div class="step-num">01</div>
           <h3>L'établissement confie<br>son linge déclassé</h3>
-          <p>Les hôtels 4★ et 5★ genevois nous remettent leur linge propre mais non-conforme à leurs standards. Ce linge d'exception nous est confié plutôt qu'envoyé à la destruction.</p>
-          <div class="step-arrow">→</div>
+          <p>Les hôtels 4&#9733; et 5&#9733; genevois nous remettent leur linge propre mais non-conforme à leurs standards. Ce linge d'exception nous est confié plutôt qu'envoyé à la destruction.</p>
+          <div class="step-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
         </div>
         <div class="step">
           <div class="step-num">02</div>
           <h3>PRO Genève<br>retouche & transforme</h3>
           <p>Chaque pièce est minutieusement triée, lavée, retouchée ou upcyclée par les ateliers PRO Genève — un programme d'insertion sociale genevois. Votre achat soutient directement l'emploi local.</p>
-          <div class="step-arrow">→</div>
+          <div class="step-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
         </div>
         <div class="step">
           <div class="step-num">03</div>
@@ -470,7 +475,7 @@
             <span class="badge">Blanchisserie industrielle</span>
             <span class="badge">Inspection individuelle</span>
             <span class="badge">Emballage protecteur</span>
-            <span class="badge">Partenaires 4★ & 5★</span>
+            <span class="badge">Partenaires 4&#9733; & 5&#9733;</span>
           </div>
           <div style="margin-top:2.5rem;"><button class="btn-primary" onclick="showPage('boutique')">Voir la boutique</button></div>
         </div>
@@ -486,7 +491,7 @@
       </div>
       <div class="livraison-inner reveal">
         <div class="liv-col">
-          <div class="liv-icon">📦</div>
+          <div class="liv-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10V20a2 2 0 01-2 2H5a2 2 0 01-2-2V10"/><path d="M23 4H1v6h22V4z"/><line x1="12" y1="22" x2="12" y2="4"/></svg></div>
           <p class="liv-eyebrow">L'expédition LinVivo</p>
           <h4>La protection<br>Kraft minimaliste</h4>
           <p>Pour que vos articles arrivent intacts tout en respectant la planète, nous avons conçu une logistique d'expédition brute, sans plastique et sans superflu. Nous adaptons l'emballage au volume exact de votre commande pour limiter l'espace vide et réduire notre empreinte carbone.</p>
@@ -494,12 +499,12 @@
         <div class="liv-col">
           <div style="display:flex;flex-direction:column;gap:1.5rem;">
             <div>
-              <p class="liv-eyebrow" style="margin-bottom:0.6rem;">✉️ &nbsp;Le Petit Format</p>
+              <p class="liv-eyebrow" style="margin-bottom:0.6rem;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:0.4rem;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Le Petit Format</p>
               <p style="font-size:0.85rem;line-height:1.8;color:rgba(255,255,255,0.65);">Pour nos accessoires (masques de nuit, trousses, tote bags), vos commandes voyagent dans des pochettes en papier Kraft épais. Une solution souple, indéchirable et parfaitement résistante au transport postal.</p>
             </div>
             <div style="height:1px;background:rgba(255,255,255,0.1);"></div>
             <div>
-              <p class="liv-eyebrow" style="margin-bottom:0.6rem;">🗂 &nbsp;Le Grand Format</p>
+              <p class="liv-eyebrow" style="margin-bottom:0.6rem;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:0.4rem;"><path d="M21 10V20a2 2 0 01-2 2H5a2 2 0 01-2-2V10"/><path d="M23 4H1v6h22V4z"/><line x1="12" y1="22" x2="12" y2="4"/></svg>Le Grand Format</p>
               <p style="font-size:0.85rem;line-height:1.8;color:rgba(255,255,255,0.65);">Pour nos pièces volumineuses (parures de lit, lots de linge de bain), nous utilisons des boîtes postales en carton Kraft ondulé brut, robustes et calibrées au plus juste.</p>
             </div>
             <span class="liv-tag">100% Recyclable · Zéro Plastique</span>
@@ -515,28 +520,28 @@
       <p class="section-lead">Quatre parcours distincts, un seul engagement : l'excellence durable et le zéro déchet.</p>
       <div class="piliers-grid">
         <div class="pilier-card reveal" onclick="showPage('boutique')">
-          <div class="pilier-icon">🛏</div>
+          <div class="pilier-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 012 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></div>
           <p class="pilier-label">Pour la Maison</p>
           <h3>Collection Héritage</h3>
           <p>Linge de lit, de bain et de table issu des plus prestigieux établissements genevois, sublimé pour votre intérieur à un prix accessible.</p>
           <span class="pilier-link">Découvrir les collections</span>
         </div>
         <div class="pilier-card reveal" onclick="showPage('boutique')">
-          <div class="pilier-icon">🧴</div>
+          <div class="pilier-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 2v4"/><path d="M8 10h8"/><path d="M8 14h8"/></svg></div>
           <p class="pilier-label">Accessoires</p>
           <h3>Objets Upcyclés</h3>
           <p>Masques de nuit, trousses, tote bags, chaussons — des accessoires cousus à Genève à partir du linge hôtelier déclassé.</p>
           <span class="pilier-link">Voir les accessoires</span>
         </div>
         <div class="pilier-card reveal" onclick="showPage('entreprises')">
-          <div class="pilier-icon">🏢</div>
+          <div class="pilier-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M8 3v18"/><path d="M2 9h6"/><path d="M2 15h6"/><path d="M10 9h4"/><path d="M10 13h4"/><path d="M10 17h4"/><path d="M16 9h6"/><path d="M16 13h6"/></svg></div>
           <p class="pilier-label">Entreprises & Professionnels</p>
           <h3>Solutions Sur-Mesure</h3>
           <p>Uniformes, cadeaux d'affaires, linge en volume pour hôtels, restaurants, conciergeries Airbnb et cliniques. Devis personnalisé.</p>
           <span class="pilier-link">Découvrir nos solutions</span>
         </div>
         <div class="pilier-card reveal" onclick="showPage('ecoles')">
-          <div class="pilier-icon">✂️</div>
+          <div class="pilier-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div>
           <p class="pilier-label">Écoles d'Art & Créateurs</p>
           <h3>L'Atelier Matières</h3>
           <p>L'accès exclusif à des textiles hôteliers de haute qualité pour donner vie à vos prototypes et créations. Notre ultime garantie 100% zéro déchet.</p>
@@ -553,7 +558,7 @@
           <p class="section-eyebrow">Impact Social</p>
           <h2 class="section-title">Produit à Genève,<br>par des mains genevoises.</h2>
           <p class="section-lead">Chaque article LinVivo est retouché ou transformé par les ateliers <strong style="color:var(--earth-deep);font-weight:500;">PRO Genève</strong>, programme cantonal d'insertion professionnelle. En achetant LinVivo, vous soutenez directement le retour à l'emploi de personnes en situation précaire dans notre canton.</p>
-          <div style="margin-top:2rem;"><span class="pro-badge">⬟ Partenaire PRO Genève</span></div>
+          <div style="margin-top:2rem;"><span class="pro-badge">Partenaire PRO Genève</span></div>
         </div>
         <div class="impact-stat reveal"><div class="num">0 kg</div><div class="unit">de textile incinéré</div></div>
         <div class="impact-stat reveal"><div class="num">100%</div><div class="unit">production locale Genève</div></div>
@@ -749,9 +754,9 @@
 
     <!-- STRIP LIVRAISON -->
     <div class="livraison-strip">
-      <div class="strip-col"><div class="strip-icon">🎁</div><div><h5>Pochon réutilisable inclus</h5><p>Chaque commande est glissée dans un pochon cousu à partir de chutes de draps d'hôtels. Zéro plastique, 100% local.</p></div></div>
-      <div class="strip-col"><div class="strip-icon">📦</div><div><h5>Emballage adapté au contenu</h5><p>Pochette Kraft souple pour les accessoires, boîte Kraft ondulé pour le linge. Toujours au plus juste.</p></div></div>
-      <div class="strip-col"><div class="strip-icon">♻️</div><div><h5>Zéro plastique · 100% recyclable</h5><p>Du pochon intérieur à la boîte extérieure, aucun gramme de plastique. Notre engagement va jusqu'à votre porte.</p></div></div>
+      <div class="strip-col"><div class="strip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div><div><h5>Pochon réutilisable inclus</h5><p>Chaque commande est glissée dans un pochon cousu à partir de chutes de draps d'hôtels. Zéro plastique, 100% local.</p></div></div>
+      <div class="strip-col"><div class="strip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10V20a2 2 0 01-2 2H5a2 2 0 01-2-2V10"/><path d="M23 4H1v6h22V4z"/><line x1="12" y1="22" x2="12" y2="4"/></svg></div><div><h5>Emballage adapté au contenu</h5><p>Pochette Kraft souple pour les accessoires, boîte Kraft ondulé pour le linge. Toujours au plus juste.</p></div></div>
+      <div class="strip-col"><div class="strip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg></div><div><h5>Zéro plastique · 100% recyclable</h5><p>Du pochon intérieur à la boîte extérieure, aucun gramme de plastique. Notre engagement va jusqu'à votre porte.</p></div></div>
     </div>
 
     <footer>
@@ -785,17 +790,17 @@
       </div>
       <div class="why-grid">
         <div class="why-card reveal">
-          <div class="why-icon">🌿</div>
+          <div class="why-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c1.25-1.25 2.5-3 4-4s3-2.5 4-4c1-1 2-3 2-5 0-2.5-2-5-5-5C4 4 2 7.5 2 10c0 2 1 3 2 4"/><path d="M22 22c-1.25-1.25-2.5-3-4-4s-3-2.5-4-4"/></svg></div>
           <h4>Impact Écologique</h4>
           <p>Vous réduisez votre empreinte carbone en choisissant du textile circulaire de haute qualité, sauvé de l'incinération. Chaque commande est une décision mesurable pour la planète.</p>
         </div>
         <div class="why-card reveal">
-          <div class="why-icon">🤝</div>
+          <div class="why-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11l-5-5-5 5"/><path d="M12 6v12"/><path d="M5 19h14"/></svg></div>
           <h4>Impact Social</h4>
           <p>Toutes nos pièces sont découpées et cousues par <strong style="color:var(--earth-deep);font-weight:500;">PRO Genève</strong>, soutenant activement l'insertion professionnelle dans le canton de Genève.</p>
         </div>
         <div class="why-card reveal">
-          <div class="why-icon">✦</div>
+          <div class="why-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
           <h4>Le Sur-Mesure</h4>
           <p>Vous avez une idée, nous avons la matière et les artisans pour la réaliser. Chaque projet est pensé et confectionné spécifiquement pour votre marque et vos besoins.</p>
         </div>
@@ -810,34 +815,34 @@
       </div>
       <div class="expertise-grid reveal">
         <div class="expertise-col">
-          <div class="exp-icon">🛏</div>
+          <div class="exp-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 012 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></div>
           <p class="exp-label">Hébergement & Restauration</p>
           <h3>Achat en volume</h3>
           <p>Foyers, conciergeries Airbnb, maisons d'hôtes, salons de coiffure. Équipez vos établissements avec notre linge de lit, de bain et de table de qualité hôtelière supérieure.</p>
           <div class="exp-examples">
             <p><strong>Exemples :</strong> Lots de parures de lit, commandes de linge de bain en quantité, nappage pour restaurants.</p>
           </div>
-          <p class="exp-avantage">✓ Tarifs dégressifs adaptés aux professionnels.</p>
+          <p class="exp-avantage"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;margin-right:0.3rem;"><polyline points="20 6 9 17 4 12"/></svg>Tarifs dégressifs adaptés aux professionnels.</p>
         </div>
         <div class="expertise-col">
-          <div class="exp-icon">👗</div>
+          <div class="exp-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3L6 8l3 1v12h6V9l3-1-3-5"/><path d="M9 3s1 2 3 2 3-2 3-2"/></svg></div>
           <p class="exp-label">Uniformes & Vêtements Professionnels</p>
           <h3>Habillez votre équipe</h3>
           <p>Cafés, boutiques, artisans, équipes d'accueil. Habillez vos collaborateurs avec des pièces uniques et porteuses de sens, créées à partir de toiles hôtelières ultra-résistantes et faciles d'entretien.</p>
           <div class="exp-examples">
             <p><strong>Exemples :</strong> Tabliers de baristas, blouses de travail, chemises, foulards.</p>
           </div>
-          <p class="exp-avantage">✓ Personnalisation possible aux couleurs de votre établissement.</p>
+          <p class="exp-avantage"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;margin-right:0.3rem;"><polyline points="20 6 9 17 4 12"/></svg>Personnalisation possible aux couleurs de votre établissement.</p>
         </div>
         <div class="expertise-col">
-          <div class="exp-icon">🎁</div>
+          <div class="exp-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div>
           <p class="exp-label">Cadeaux d'Affaires & Accessoires</p>
           <h3>Offrez du sens</h3>
           <p>Événementiel, cadeaux de fin d'année, accueil VIP. Remplacez les objets promotionnels classiques par des accessoires élégants qui racontent une vraie histoire genevoise.</p>
           <div class="exp-examples">
             <p><strong>Exemples :</strong> Masques de nuit, trousses de toilette, tote bags, pochettes d'ordinateur.</p>
           </div>
-          <p class="exp-avantage">✓ Broderie ou impression de votre logo disponible.</p>
+          <p class="exp-avantage"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;margin-right:0.3rem;"><polyline points="20 6 9 17 4 12"/></svg>Broderie ou impression de votre logo disponible.</p>
         </div>
       </div>
     </section>
@@ -922,9 +927,9 @@
             <tr><th>Matière</th><th>Provenance</th><th>Dimensions disponibles</th><th>Prix</th><th>Stock</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Coton éponge blanc</strong><small>600 g/m² · Spa 5★</small></td><td>Hôtel partenaire Genève</td><td>Grandes pièces 80×100 cm et +<br>Chutes diverses 20–50 cm</td><td>CHF 4 /kg<br><span style="font-size:0.75rem;">CHF 1.50 /chute</span></td><td><span class="stock-badge stock-dispo">Disponible</span></td></tr>
+            <tr><td><strong>Coton éponge blanc</strong><small>600 g/m² · Spa 5&#9733;</small></td><td>Hôtel partenaire Genève</td><td>Grandes pièces 80×100 cm et +<br>Chutes diverses 20–50 cm</td><td>CHF 4 /kg<br><span style="font-size:0.75rem;">CHF 1.50 /chute</span></td><td><span class="stock-badge stock-dispo">Disponible</span></td></tr>
             <tr><td><strong>Percale blanche 300 fils</strong><small>Linge de lit · Suite</small></td><td>Hôtel partenaire Genève</td><td>Demi-draps 150×120 cm<br>Chutes larges 30–80 cm</td><td>CHF 5 /kg<br><span style="font-size:0.75rem;">CHF 2 /chute</span></td><td><span class="stock-badge stock-dispo">Disponible</span></td></tr>
-            <tr><td><strong>Lin de table ivoire</strong><small>Nappage gastronomique</small></td><td>Restaurant 4★ Genève</td><td>Morceaux 60×80 cm<br>Chutes étroites 15–40 cm</td><td>CHF 6 /kg<br><span style="font-size:0.75rem;">CHF 2.50 /pièce</span></td><td><span class="stock-badge stock-bas">Stock bas</span></td></tr>
+            <tr><td><strong>Lin de table ivoire</strong><small>Nappage gastronomique</small></td><td>Restaurant 4&#9733; Genève</td><td>Morceaux 60×80 cm<br>Chutes étroites 15–40 cm</td><td>CHF 6 /kg<br><span style="font-size:0.75rem;">CHF 2.50 /pièce</span></td><td><span class="stock-badge stock-bas">Stock bas</span></td></tr>
             <tr><td><strong>Coton damassé blanc</strong><small>Serviettes de table</small></td><td>Brasserie palace Genève</td><td>Serviettes entières 50×50 cm<br>Chutes 10–30 cm</td><td>CHF 3 /kg<br><span style="font-size:0.75rem;">CHF 0.80 /pièce</span></td><td><span class="stock-badge stock-dispo">Disponible</span></td></tr>
             <tr><td><strong>Satin coton ivoire</strong><small>Housse de couette · Suite</small></td><td>Hôtel partenaire Genève</td><td>Grandes pièces 100×150 cm<br>Chutes 20–60 cm</td><td>CHF 7 /kg<br><span style="font-size:0.75rem;">CHF 3 /pièce</span></td><td><span class="stock-badge stock-epuise">Épuisé</span></td></tr>
           </tbody>
@@ -1011,7 +1016,7 @@
     let cart=[];
     function addToCart(name,price,qty){qty=parseInt(qty)||1;const ex=cart.find(i=>i.name===name);if(ex){ex.qty+=qty;}else{cart.push({name,price,qty});}updateCartBadge();showCartToast(name,qty);}
     function updateCartBadge(){const t=cart.reduce((s,i)=>s+i.qty,0);const badge=document.getElementById('cartBadge');if(badge){badge.textContent=t;badge.style.display=t>0?'flex':'none';}}
-    function showCartToast(name,qty){let t=document.getElementById('cartToast');if(!t){t=document.createElement('div');t.id='cartToast';t.style.cssText='position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--earth-deep);color:var(--white);padding:0.8rem 1.8rem;font-family:Jost,sans-serif;font-size:0.8rem;letter-spacing:0.12em;z-index:9000;transition:opacity 0.4s;';document.body.appendChild(t);}t.textContent=qty+'× '+name+' ajouté ✓';t.style.opacity='1';clearTimeout(t._t);t._t=setTimeout(()=>{t.style.opacity='0';},2500);}
+    function showCartToast(name,qty){let t=document.getElementById('cartToast');if(!t){t=document.createElement('div');t.id='cartToast';t.style.cssText='position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--earth-deep);color:var(--white);padding:0.8rem 1.8rem;font-family:Jost,sans-serif;font-size:0.8rem;letter-spacing:0.12em;z-index:9000;transition:opacity 0.4s;';document.body.appendChild(t);}t.textContent=qty+'× '+name+' — ajouté au panier';t.style.opacity='1';clearTimeout(t._t);t._t=setTimeout(()=>{t.style.opacity='0';},2500);}
     function openCart(){
   const p=document.getElementById('cartPanel');
   const o=document.getElementById('cartOverlay');
@@ -1028,7 +1033,7 @@
     document.body.style.overflow='';
   }
 }
-    function renderCart(){const list=document.getElementById('cartItems'),total=document.getElementById('cartTotal');if(!cart.length){list.innerHTML='<div style="text-align:center;padding:3rem 1rem;"><div style="font-size:3rem;margin-bottom:1rem;">🛒</div><p style="font-size:0.9rem;color:var(--text-soft);">Votre panier est vide.</p></div>';total.textContent='CHF 0.00';return;}list.innerHTML=cart.map((item,i)=>`<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:0.9rem 0;border-bottom:1px solid var(--linen);"><div style="flex:1;"><p style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--earth-deep);margin-bottom:0.3rem;">${item.name}</p><div style="display:flex;align-items:center;gap:0.4rem;"><button onclick="changeQty(${i},-1)" style="width:1.6rem;height:1.6rem;border:1px solid var(--linen);background:none;cursor:pointer;">−</button><span style="font-size:0.88rem;min-width:1.5rem;text-align:center;">${item.qty}</span><button onclick="changeQty(${i},1)" style="width:1.6rem;height:1.6rem;border:1px solid var(--linen);background:none;cursor:pointer;">+</button></div></div><div style="text-align:right;margin-left:1rem;"><p style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);">CHF ${(item.price*item.qty).toFixed(2)}</p><button onclick="removeItem(${i})" style="font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--linen-mid);background:none;border:none;cursor:pointer;margin-top:0.2rem;">Retirer</button></div></div>`).join('');total.textContent='CHF '+(cart.reduce((s,i)=>s+i.price*i.qty,0)).toFixed(2);}
+    function renderCart(){const list=document.getElementById('cartItems'),total=document.getElementById('cartTotal');if(!cart.length){list.innerHTML='<div style="text-align:center;padding:3rem 1rem;"><div style="margin-bottom:1rem;"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--linen-mid)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><p style="font-size:0.9rem;color:var(--text-soft);">Votre panier est vide.</p></div>';total.textContent='CHF 0.00';return;}list.innerHTML=cart.map((item,i)=>`<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:0.9rem 0;border-bottom:1px solid var(--linen);"><div style="flex:1;"><p style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--earth-deep);margin-bottom:0.3rem;">${item.name}</p><div style="display:flex;align-items:center;gap:0.4rem;"><button onclick="changeQty(${i},-1)" style="width:1.6rem;height:1.6rem;border:1px solid var(--linen);background:none;cursor:pointer;">−</button><span style="font-size:0.88rem;min-width:1.5rem;text-align:center;">${item.qty}</span><button onclick="changeQty(${i},1)" style="width:1.6rem;height:1.6rem;border:1px solid var(--linen);background:none;cursor:pointer;">+</button></div></div><div style="text-align:right;margin-left:1rem;"><p style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);">CHF ${(item.price*item.qty).toFixed(2)}</p><button onclick="removeItem(${i})" style="font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--linen-mid);background:none;border:none;cursor:pointer;margin-top:0.2rem;">Retirer</button></div></div>`).join('');total.textContent='CHF '+(cart.reduce((s,i)=>s+i.price*i.qty,0)).toFixed(2);}
     function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCartBadge();renderCart();}
     function removeItem(i){cart.splice(i,1);updateCartBadge();renderCart();}
     function sendOrderEmail(){const lines=cart.map(i=>i.qty+'x '+i.name+' (CHF '+i.price+'/u) = CHF '+(i.price*i.qty).toFixed(2)).join('%0A');const total=cart.reduce((s,i)=>s+i.price*i.qty,0).toFixed(2);window.location.href='mailto:boutique@linvivo.ch?subject=Commande%20LinVivo&body=Bonjour%2C%0A%0AJe%20souhaite%20commander%20:%0A%0A'+lines+'%0A%0ATotal%20:%20CHF%20'+total+'%0A%0AMerci%20!';}
